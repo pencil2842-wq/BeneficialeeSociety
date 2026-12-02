@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>통합사회 에너지 자원 암기</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<style>
+:root{--bg:#f3f5f2;--sf:#fff;--tx:#17211b;--mu:#5d6b63;--ln:#d5ddd7;--ac:#0f6b4f;--ac2:#e0f0e8;--bad:#b3261e;--ok:#16794c;--hi:#ffe27a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1713;--sf:#18231d;--tx:#e6efe9;--mu:#98a99f;--ln:#2a3a31;--ac:#5fd3a2;--ac2:#1d3328;--bad:#ff8a80;--ok:#6fe0a8;--hi:#6b5a10}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:14px 14px 90px}
+h1{font-size:1.35rem;margin:6px 0 2px;letter-spacing:-.02em}
+.sub{color:var(--mu);font-size:.85rem;margin:0 0 12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:12px 4px;font:inherit;font-size:.9rem;font-weight:600}
+nav button.on{color:var(--ac);box-shadow:inset 0 3px 0 var(--ac)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
+select,.btn{font:inherit;font-size:.9rem;padding:8px 12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:8px}
+.btn{font-weight:600;cursor:pointer}.btn.p{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.sec{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.sec h2{font-size:1.05rem;margin:0 0 6px;color:var(--ac)}
+.sec p{margin:5px 0;font-size:.95rem}.sec b{color:var(--tx)}
+.k{color:var(--mu);font-size:.85rem}
+.h{background:var(--hi);color:var(--tx);border-radius:4px;padding:0 4px;cursor:pointer}
+.hide .h:not(.on){color:transparent;text-shadow:none;user-select:none;background:var(--ac2);box-shadow:inset 0 0 0 1px var(--ln)}
+.card{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;font-size:1.15rem;font-weight:600;cursor:pointer;background:var(--sf);border:1px solid var(--ln);border-radius:12px}
+.card.back{background:var(--ac2);color:var(--tx)}
+.cat{font-size:.8rem;color:var(--mu);margin:0 0 6px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;font:inherit;font-size:.95rem;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:var(--ac2)}.opt.no{border-color:var(--bad)}
+.q{font-size:1.1rem;font-weight:700;margin:4px 0 10px}
+.prog{height:6px;background:var(--ln);border-radius:3px;margin:0 0 12px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ac)}
+.row{display:flex;gap:8px;margin-top:10px}.row .btn{flex:1}
+.res{font-size:1.6rem;font-weight:800;color:var(--ac)}
+li{margin:4px 0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+</style></head><body><main>
+<h1>에너지 자원 암기</h1><p class="sub">통합사회 V단원 · 노트 → 카드 → 퀴즈 순서로 반복</p>
+<div id="app"></div></main>
+<nav id="nav"></nav>
+<script>
+// 노트: {{...}} = 가리기 대상
+const N=[
+["자원의 의미·특성",["<b>기술적 자원</b>: 개발 가능, {{경제성 없음}} / <b>경제적 자원</b>: 개발 가능 + {{경제성 있음}} → 실제 이용","특성: {{유한성}}(매장량 한정) · {{편재성}}(일부 지역 편중, 예 서남아시아 석유) · {{가변성}}(기술·경제·문화에 따라 가치 변함)"]],
+["석탄",["산업혁명 후 증기기관 연료. 용도: {{제철 산업용}} 비율 최고(산업용 82.6%)","매장: 주로 {{고기 조산대}} → 세계 곳곳 분포, 편재성 적어 <b>국제 이동량 적음</b>","<span class=k>지질: 신기 조산대(안데스·히말라야) / 고기 조산대(우랄·애팔래치아) / 안정육괴(아프리카·브라질·시베리아)</span>","생산: {{중국}}(세계 절반) · 인도 · 인도네시아 · 미국 · 호주 · 러시아","소비: {{중국}} · {{인도}} (개발도상국 + 인구↑)","수출: {{1위 인도네시아}} · {{2위 오스트레일리아}} · {{3위 러시아}} · 미국 · 몽골 · 남아공","수입: {{중국}} · 인도 · 일본 · 대한민국"]],
+["석유",["내연기관·자동차 보급으로 소비 급증. 용도: {{수송용}} 최고(62.4%), 비에너지 18.8, 산업용 7.9, 가정용 5.5","매장: {{신생대 제3기 배사 구조}} — 서남아시아·페르시아만(47%)·미국 멕시코만·카스피해·북해·베네수엘라 <span class=k>(서·페·멕·카·북·베)</span>","국제 이동: {{편재성이 커서}} 이동량 많음","생산: {{1위 미국}} · {{2위 러시아}} · {{3위 사우디}} · 캐나다 · 이란 · 이라크 · 중국","소비: 최대 {{미국}}, 많은 곳 {{중국·인도}}","수출: {{1위 미국}} · {{2위 사우디}} · {{3위 러시아}} · 캐나다 · UAE","수입: 중국 · 미국 · 인도 · 일본 · 한국"]],
+["천연가스",["냉동 액화 기술로 운반·보관 가능 → 소비 급증. 용도: {{가정용}}·산업용 비율 높음(산업 39.0, 가정 29.6)","매장: {{러시아 및 카스피해 연안}}, 서남아시아 — {{신생대 제3기 배사 구조}}","이동: {{파이프라인}}과 {{LNG 수송선}}. 연소 시 대기오염물질 적음","생산: {{1위 미국}} · {{2위 러시아}} · {{3위 이란}} · 중국 · 캐나다 · 카타르","소비: 최대 미국, 주로 {{유럽과 러시아}}","수출: {{1위 미국}} · {{2위 카타르}} · {{3위 러시아}} · 노르웨이 · 호주 · 캐나다","수입: 중국 · 독일 · 일본 · 미국 · 멕시코 · 이탈리아 · 한국"]],
+["원자력",["우라늄·플루토늄 핵분열 열에너지. 장점: 발전 효율 높음 / 단점: 방사능 유출 위험, 폐기물 처리","생산량: {{미국}} · 중국 · {{프랑스}} · 러시아 · 한국 · 캐나다","<b>발전 비중</b>: {{프랑스}} ★★★ · {{우크라이나}} · {{대한민국}} · 스페인 · 러시아 · 미국 · 영국 · 캐나다 · UAE","원자력 기술이 발달했거나 에너지 해외 의존도가 높은 국가에서 비중 높음"]],
+["신·재생 에너지",["종류: {{태양광, 태양열, 수력, 풍력, 지열, 바이오}} · 중국은 풍력·수력·태양광 모두 {{세계 1위}}","수력 1위: {{중국}}","수력 ① <b>하천 유량이 풍부한 곳</b>(연 강수량 많음): {{브라질}} · 인도 · 베트남","수력 ② <b>높은 산지·빙하 지형이 발달한 곳</b>: {{캐나다}} · {{노르웨이}} · 미국 · 러시아","풍력(연중 일정한 강풍, 산지·해안): 중국 · 미국 · 브라질 · 인도 / <b>주로 유럽 국가들</b>: {{독일 · 영국 · 에스파냐 · 프랑스}}","태양광·태양열(강수 적고 일사량 많은 건조·지중해성 기후): {{중국}} · 미국 · 인도 · 일본 · 독일 · 브라질 · {{에스파냐}} · {{오스트레일리아}}","지열(판의 경계 지역): 미국 · 인도네시아 · 튀르키예 · 필리핀 · 뉴질랜드 · {{케냐}} · {{아이슬란드}} · 이탈리아","바이오: {{옥수수}} 등 식물·미생물 이용 — 미국, 브라질"]],
+["세계 소비 순서",["에너지원별 소비 비중: {{석유 > 석탄 > 천연가스 > 수력 및 신·재생 > 원자력}}","국가별 화석 에너지 소비: {{중국 > 미국 > 인도 > 러시아 > 일본}}","지역별 주로 소비: 아시아={{석탄}} · 유럽={{천연가스}} · 앵글로아메리카={{석유}}"]],
+["우리나라: 1차 에너지 용도·소비지역",["<b>석유</b> 산업용·수송용 — ①석유화학·정유 발달 {{전남·충남·울산}} ②인구 많은 {{경기}}","<b>석탄</b> 산업용·발전용 — ①제철 {{경북·전남·충남}} ②석탄 화력 {{경남·충남·인천·강원}}","<b>천연가스</b> 산업·가정·발전 — ①인구 많은 {{수도권}} ②LNG 화력 {{경기·울산·전남}}","<b>원자력</b> 발전용 — 경북({{울진·경주}}) · {{울산}} · {{부산}} · 전남({{영광}}) <span class=k>(울부영울경)</span> → 경북 발전량↑","<b>수력</b> 발전용 — ①한강 {{강원·충북·경기}} ②낙동강 {{경상도 일대}}","1차 에너지: 생산·수입으로 공급된 에너지(석탄·석유·가스·원자력·수력·신재생) / 2차 에너지: 변환해 쓰는 것, 보통 {{전기}}","발전 비중 순서: {{원자력 > 석탄 > 천연가스 > 신·재생 > 수력 > 석유}} <span class=k>(원탄천신수유, 석탄+천연가스=화력)</span>"]],
+["우리나라: 화력 vs 원자력 vs 수력",["화력 발전소 위치 — <b>석탄 화력</b>: {{강원·인천·충남·경남}} / <b>LNG(천연가스) 화력</b>: {{울산·전남·경기}}","<b>화력</b>: 발전량 조절 용이, 건설비 ↓, 연료비↑, 대기오염↑(천연가스 제외). 연료 수입 유리·냉각수 → 대소비지 주변 해안가(충남·경남·수도권)","<b>원자력</b>: 발전 단가 ↓, 방사능·폐기물 우려·처리비 ↑, 건설비↑, {{발전량 조절 어려움}}. 견고한 지반 + 냉각수 풍부한 해안가","<b>수력</b>: 발전량 계절차 큼·조절 어려움. 연료비 거의 없고 대기오염 없으나 {{송전 비용 비쌈}} (소비지=도시, 생산지=산간)","수력 발전 위치 — 한강 유역: {{강원·충북·경기}} / 낙동강 유역: {{경상도 일대}}","원자력 발전소 위치: 경북({{울진·경주}}), {{울산}}, {{부산}}, 전남({{영광}})","우리나라 불리 조건: ①하천 경사 완만 ②강수 계절차 큼","극복: {{유역 변경식}} = 지형적 제약 극복 / {{양수식}} = 기후적 제약 극복 <span class=k>(양수식은 신·재생에서 제외)</span>"]],
+["시·도별 1차 에너지 공급량",["{{충남}}: 석유화학·제철·대규모 화력 → 공급량 <b>1위</b> (그래프 가)","{{전남}}: 석유화학·제철 → 석탄·석유 많음, <b>2위</b>","{{경북·울산·부산·전남}}: 원자력 발전소 → 원자력 공급 많음 (그래프 B = 원자력)","{{경기}}: 인구 많아 가정용 천연가스 공급 많음 (그래프 나)","A = 석유"]],
+["우리나라 신·재생 (15p)",["<b>풍력</b>(고산·해안, 겨울): {{경북 30.0 · 강원 24.8 · 제주 18.4 · 전남 18.3}}","<b>태양광</b>(강수↓ 평야, 여름·낮): {{전남 20.6 · 전북 16.8 · 충남 12.8 · 경북 12.0}}","<b>조력</b>(만조·간조 낙차): {{경기 100%}} — 시화호 방조제 유일","<b>수력</b>(양수식 제외, 한강): {{강원 27.4 · 충북 26.0 · 경기 16.8 · 경북 8.2}}","<b>신·재생</b>의 수력은 {{한강}}만 해당(낙동강 아님) / <b>일반 수력</b> 발전은 {{낙동강 + 한강}} 둘 다","그래프 문제: (가)태양 (나)수력 (다)풍력 (라)조력, A=경북, B=경기. 태양광 발전량이 가장 가파르게 증가"]],
+["지속 가능한 발전 (17p)",["기후변화 원인: 자연적(태양 활동·화산 등) / 인위적({{화석 에너지 ↑ → 온실가스 ↑}})","환경문제: 사막화(가뭄·과도한 방목) · 열대림 파괴(벌목·농경지) · 산성비(주변국과 분쟁) · 쓰레기 섬(해류 순환구간에 쌓임)","<b>람사르 협약(1971)</b>: {{습지}} 보호와 지속 가능한 이용","<b>런던 협약(1972)</b>: 폐기물 {{해양 투기}}로 인한 해양 오염 방지","<b>제네바 협약(1979)</b>: 국경 넘는 {{대기 오염 물질}} 감축·통제 → {{산성비}} 해결","<b>몬트리올 의정서(1987)</b>: {{오존층}} 보호, 염화 플루오린화 탄소 규제","<b>바젤 협약(1989)</b>: {{유해 폐기물}}의 국가 간 이동 규제","<b>사막화 방지 협약(1994)</b>: {{사막화}} 방지, 개발도상국 지원","<b>교토 의정서(1997)</b>: {{선진 38개국}} 온실가스 감축 목표 구체적 제시","<b>스톡홀름 협약(2001)</b>: 다이옥신·디디티 등 {{유독성 화학 물질}} 사용 금지","<b>파리 협정(2015)</b>: 교토 의정서 대신, {{선진국+개발 도상국 모두}} 온실가스 감축 참여"]]
+];
+// 카드/퀴즈: [분류, 질문, 정답]
+const Q=[];
+const A=(c,l)=>l.forEach(x=>Q.push([c,x[0],x[1]]));
+A("석탄",[["석탄의 용도 중 비율이 가장 높은 것은?","제철 산업용"],["석탄이 주로 매장된 곳은?","고기 조산대"],["석탄의 국제 이동량이 적은 이유는?","편재성이 적어서"],["석탄 생산국 1위는?","중국"],["석탄 주요 소비국 2개국은?","중국, 인도"],["석탄 수출국 1위는?","인도네시아"],["석탄 수출국 2위는?","오스트레일리아"],["석탄 수출국 3위는?","러시아"],["석탄 수입국 1~3위는?","중국, 인도, 일본"]]);
+A("석유",[["석유의 용도 중 비율이 가장 높은 것은?","수송용"],["석유가 주로 매장된 지질 구조는?","신생대 제3기 배사 구조"],["석유 국제 이동량이 많은 이유는?","편재성이 큰 자원이라서"],["석유 생산국 1위는?","미국"],["석유 생산국 3위는?","사우디아라비아"],["석유 최대 소비국은?","미국"],["석유 소비가 많은 아시아 2개국은?","중국, 인도"],["석유 수출국 1위는?","미국"],["석유 수출국 2위는?","사우디아라비아"],["석유 수출국 3위는?","러시아"],["석유 매장지 암기 '서페멕카북베'는?","서남아시아·페르시아만·멕시코만·카스피해·북해·베네수엘라"]]);
+A("천연가스",[["천연가스 용도 중 비율이 높은 것(석유와 다른 점)은?","가정용(·산업용)"],["천연가스가 주로 매장된 곳은?","러시아 및 카스피해 연안, 서남아시아"],["천연가스 매장 지질 구조는?","신생대 제3기 배사 구조"],["천연가스의 국제 이동 수단은?","파이프라인과 LNG 수송선"],["천연가스 생산국 1위는?","미국"],["천연가스 생산국 3위는?","이란"],["천연가스는 주로 어디서 소비되나?","유럽과 러시아"],["천연가스 수출국 1위는?","미국"],["천연가스 수출국 2위는?","카타르"],["천연가스 수출국 3위는?","러시아"]]);
+A("원자력·신재생",[["원자력 발전 비중이 세계에서 가장 높은 나라는?","프랑스"],["원자력 국가별 생산량 1위는?","미국"],["원자력 발전 비중 2위(프랑스 다음)는?","우크라이나"],["우리나라 원자력 발전 비중은?","프랑스·우크라이나 다음(세계 3위권)"],["원자력 단점은?","방사능 유출 위험, 방사성 폐기물 처리 문제"],["신·재생 에너지 종류 6가지는?","태양광, 태양열, 수력, 풍력, 지열, 바이오"],["풍력·수력·태양광 모두 세계 1위인 나라는?","중국"],["수력: 하천 유량이 풍부해 발달한 나라는?","브라질, 인도, 베트남"],["수력: 높은 산지·빙하 지형이 발달해 발달한 나라는?","캐나다, 노르웨이, 미국, 러시아"],["풍력 발전을 많이 하는 유럽 국가는?","독일, 영국, 에스파냐, 프랑스"],["지열 발전이 활발한 아이슬란드·케냐의 공통 조건은?","판의 경계 지역(지열 풍부)"],["태양광·태양열 발전이 활발한 에스파냐·오스트레일리아의 기후는?","강수 적고 일사량 많은 건조·지중해성 기후"],["지열 발전 1위 국가는?","미국"],["바이오 에너지 원료 예는?","옥수수"]]);
+A("세계 소비",[["세계 에너지원별 소비 비중 순서는?","석유 > 석탄 > 천연가스 > 수력·신재생 > 원자력"],["국가별 화석 에너지 소비 순서는?","중국 > 미국 > 인도 > 러시아 > 일본"],["아시아에서 주로 소비하는 에너지는?","석탄"],["유럽에서 주로 소비하는 에너지는?","천연가스"],["앵글로아메리카에서 주로 소비하는 에너지는?","석유"]]);
+A("우리나라 에너지",[["석유화학·정유 산업이 발달한 소비 지역은?","전남, 충남, 울산"],["석탄 소비: 제철 공업이 발달한 지역은?","경북, 전남, 충남"],["석탄 화력 발전소가 있는 지역은?","경남, 충남, 인천, 강원"],["천연가스 LNG 발전소가 있는 지역은?","경기, 울산, 전남"],["천연가스를 가장 많이 쓰는 인구 밀집 지역은?","수도권"],["원자력 발전소가 있는 곳(5곳)은?","울진, 경주, 울산, 부산, 영광"],["원자력 발전량이 가장 많은 도는?","경상북도(울진·경주)"],["우리나라 발전 비중 순서는?","원자력 > 석탄 > 천연가스 > 신·재생 > 수력 > 석유"],["화력 발전의 입지 조건은?","연료 수입 유리·냉각수 얻는 대소비지 주변 해안가"],["원자력 발전의 단점(화력과 비교)은?","건설비 비싸고 발전량 조절이 어려움"],["수력 발전의 가장 큰 단점은?","송전 비용이 비쌈"],["낙동강 유역 수력 발전 지역은?","경상남·북도"],["한강 유역 수력 발전 지역은?","강원, 충북, 경기"],["유역 변경식 수력 발전이 극복하는 제약은?","지형적 제약(하천 경사 완만)"],["양수식 수력 발전이 극복하는 제약은?","기후적 제약(강수 계절차)"],["양수식 수력 발전은 신·재생 에너지에 포함될까?","포함되지 않음(제외)"],["신·재생 에너지에 포함되는 수력은 어느 하천?","한강(낙동강은 아님)"],["일반 수력 발전은 어느 하천 유역에서 하나?","낙동강과 한강 둘 다"],["석탄 화력 발전소가 있는 광역 지역은?","강원, 인천, 충남, 경남"],["LNG 화력 발전소가 있는 광역 지역은?","울산, 전남, 경기"],["1차 에너지 공급량 1위 시·도는?","충남"],["1차 에너지 공급량 2위 시·도는?","전남"],["원자력 공급량이 많은 시·도는?","경북, 울산, 부산, 전남"],["천연가스 공급이 많은 시·도(인구 많음)는?","경기"]]);
+A("신재생 지역",[["풍력 발전량이 많은 곳(3곳)은?","강원, 제주, 경북"],["태양광 발전량이 많은 곳은?","전남, 전북, 충남, 경북"],["조력 발전소가 있는 곳은?","경기(시화호 방조제)"],["수력 발전량이 많은 시·도는?","강원, 충북, 경기"],["풍력 발전은 어느 계절에 많은가?","겨울(풍속이 강함)"],["태양광 발전은 언제 많은가?","여름, 낮"]]);
+A("환경 협약",[["람사르 협약(1971)은?","습지 보호와 지속 가능한 이용"],["런던 협약(1972)은?","폐기물 해양 투기로 인한 해양 오염 방지"],["제네바 협약(1979)은?","대기 오염 물질 감축·통제(산성비 해결)"],["몬트리올 의정서(1987)는?","오존층 보호(염화 플루오린화 탄소 규제)"],["바젤 협약(1989)은?","유해 폐기물의 국가 간 이동 규제"],["사막화 방지 협약(1994)은?","사막화 방지, 개발 도상국 지원"],["교토 의정서(1997)는?","선진 38개국 온실가스 감축 목표 제시"],["스톡홀름 협약(2001)은?","유독성 화학 물질(다이옥신·디디티) 사용 금지"],["파리 협정(2015)은?","선진국·개발 도상국 모두 온실가스 감축 참여"],["'습지'와 관련된 협약은?","람사르 협약"],["'산성비'와 관련된 협약은?","제네바 협약"],["'오존층'과 관련된 협약은?","몬트리올 의정서"],["'해양 투기'와 관련된 협약은?","런던 협약"],["'유해 폐기물 이동'과 관련된 협약은?","바젤 협약"],["교토 의정서를 대신한 협약은?","파리 협정"]]);
+const cats=[...new Set(Q.map(x=>x[0]))];
+const $=s=>document.querySelector(s),app=$("#app");
+let tab=0,hide=false,cat="전체",deck=[],ci=0,flip=false,known={};
+try{known=JSON.parse(localStorage.getItem("kn")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("kn",JSON.stringify(known))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=()=>Q.filter(x=>cat=="전체"||x[0]==cat);
+const catSel=()=>`<select id="cs"><option>전체</option>${cats.map(c=>`<option ${c==cat?"selected":""}>${c}</option>`).join("")}</select>`;
+const tabs=["노트","카드","퀴즈"];
+$("#nav").innerHTML=tabs.map((t,i)=>`<button data-i="${i}">${t}</button>`).join("");
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b){tab=+b.dataset.i;go()}};
+function go(){document.querySelectorAll("nav button").forEach((b,i)=>b.classList.toggle("on",i==tab));[notes,cards,quiz][tab]();scrollTo(0,0)}
+function notes(){
+app.innerHTML=`<div class="bar"><button class="btn p" id="hb">${hide?"가리기 해제":"노랑 부분 가리기"}</button><span class="k">가려진 칸을 눌러 확인</span></div><div class="${hide?"hide":""}" id="nt">`+N.map(s=>`<section class="sec"><h2>${s[0]}</h2>${s[1].map(l=>`<p>${l.replace(/\{\{(.+?)\}\}/g,'<span class="h" tabindex="0">$1</span>')}</p>`).join("")}</section>`).join("")+`</div>`;
+$("#hb").onclick=()=>{hide=!hide;notes()};
+$("#nt").onclick=e=>{const h=e.target.closest(".h");if(h)h.classList.toggle("on")}}
+function cards(init=true){
+if(init){deck=shuf(pool());ci=0;flip=false}
+if(!deck.length){app.innerHTML=`<div class="bar">${catSel()}</div><div class="sec">이 분류의 카드를 모두 외웠어요 🎉</div><button class="btn p" id="rs">처음부터 다시</button>`;$("#cs").onchange=e=>{cat=e.target.value;cards()};$("#rs").onclick=()=>{known={};save();cards()};return}
+if(ci>=deck.length)ci=0;const c=deck[ci];
+app.innerHTML=`<div class="bar">${catSel()}<button class="btn" id="um">모르는 것만</button><span class="k">${ci+1}/${deck.length}</span></div><div class="prog"><i style="width:${(ci+1)/deck.length*100}%"></i></div><p class="cat">${c[0]}</p><div class="card ${flip?"back":""}" id="cd" tabindex="0">${flip?c[2]:c[1]}</div><div class="row"><button class="btn" id="no">모르겠어요</button><button class="btn p" id="ye">알아요</button></div><p class="k" style="text-align:center">카드를 눌러 뒤집기</p>`;
+$("#cs").onchange=e=>{cat=e.target.value;cards()};
+$("#cd").onclick=()=>{flip=!flip;cards(false)};
+const next=()=>{flip=false;ci++;cards(false)};
+$("#ye").onclick=()=>{known[c[1]]=1;save();next()};
+$("#no").onclick=()=>{delete known[c[1]];save();next()};
+$("#um").onclick=()=>{deck=shuf(pool().filter(x=>!known[x[1]]));ci=0;flip=false;cards(false)}}
+let qs=[],qi=0,sc=0,wrong=[];
+function quiz(start=true){
+if(start&&!qs.length||start===2){qs=shuf(pool()).slice(0,10);qi=0;sc=0;wrong=[]}
+if(!qs.length||qi>=qs.length){
+app.innerHTML=`<div class="bar">${catSel()}</div>`+(qs.length?`<div class="sec"><div class="res">${sc} / ${qs.length}</div>${wrong.length?`<p><b>틀린 문제</b></p><ul>${wrong.map(w=>`<li>${w[1]} → <b>${w[2]}</b></li>`).join("")}</ul>`:"<p>전부 맞혔어요!</p>"}</div>`:"")+`<button class="btn p" id="st">${qs.length?"새 퀴즈 10문제":"퀴즈 시작"}</button>`;
+$("#cs").onchange=e=>{cat=e.target.value;qs=[];quiz()};$("#st").onclick=()=>quiz(2);return}
+const q=qs[qi];let ds=shuf([...new Set(Q.filter(x=>x[2]!=q[2]&&x[0]==q[0]).map(x=>x[2]))]);
+if(ds.length<3)ds=ds.concat(shuf([...new Set(Q.filter(x=>x[2]!=q[2]).map(x=>x[2]))]));
+const op=shuf([q[2],...ds.slice(0,3)]);
+app.innerHTML=`<div class="bar">${catSel()}<span class="k">${qi+1}/${qs.length}</span></div><div class="prog"><i style="width:${qi/qs.length*100}%"></i></div><p class="cat">${q[0]}</p><div class="q">${q[1]}</div><div id="os">${op.map(o=>`<button class="opt">${o}</button>`).join("")}</div><div id="nx"></div>`;
+$("#cs").onchange=e=>{cat=e.target.value;qs=[];quiz()};
+$("#os").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.parentNode.dataset.d)return;b.parentNode.dataset.d=1;
+const ok=b.textContent==q[2];if(ok)sc++;else wrong.push(q);
+document.querySelectorAll(".opt").forEach(x=>{if(x.textContent==q[2])x.classList.add("ok");else if(x==b)x.classList.add("no")});
+$("#nx").innerHTML=`<button class="btn p" style="width:100%;margin-top:6px" id="n">${qi+1<qs.length?"다음":"결과 보기"}</button>`;
+$("#n").onclick=()=>{qi++;quiz(false)}}}
+go();
+</script></body></html>
